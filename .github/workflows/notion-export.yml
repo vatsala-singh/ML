@@ -1,0 +1,31 @@
+name: Notion Exporter
+
+on:
+  workflow_dispatch:   # allow manual runs
+  schedule:
+    - cron: "0 4 * * *"  # run every day at 04:00 UTC
+
+jobs:
+  export:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Notion Exporter
+        uses: igor-kupczynski/notion-exporter@v1.0.2
+        with:
+          # Comma-separated list of Notion page IDs (can be one or many)
+          pages: ${{ secrets.NOTION_PAGE_IDS }}
+
+          # GitHub token (provided automatically)
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+
+          # Your Notion integration/session token (token_v2)
+          notion-token: ${{ secrets.NOTION_TOKEN_V2 }}
+
+          # Folder inside repo where exports will be synced
+          output-dir: notion-exports
+
+          # Optional: force to a specific branch (instead of current branch)
+          # force-branch: main
